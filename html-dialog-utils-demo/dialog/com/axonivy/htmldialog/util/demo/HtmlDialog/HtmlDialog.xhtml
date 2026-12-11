@@ -68,8 +68,7 @@
 									<p:inputText id="carOwnerInputText" value="#{entry.carOwner}"/>
 								</p:column>
 								<p:column headerText="Entry date">
-									<p:calendar id="entryDateCalendar" mask="true" 
-											value="#{entry.entryDate}" pattern="dd.MM.yyyy"/>
+									<p:datePicker id="entryDateCalendar" value="#{entry.entryDate}" pattern="dd.MM.yyyy"/>
 								</p:column>
 							</p:dataTable>
 						</div>
