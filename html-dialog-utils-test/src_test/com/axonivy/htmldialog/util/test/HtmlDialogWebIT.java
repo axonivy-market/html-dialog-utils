@@ -77,12 +77,12 @@ public class HtmlDialogWebIT {
 		$(By.id("form:inputTextarea")).shouldBe(enabled).sendKeys("Filling comment for the Web integration test of the HtmlDialog.");
 
 		$(By.id("form:addNewButton")).shouldBe(enabled).click();
-		$(By.id("form:dataTable:0:carOwnerInputText")).shouldBe(enabled).sendKeys("Car owner N°1");
-		$(By.id("form:dataTable:0:entryDateCalendar_input")).shouldBe(enabled).sendKeys("25082021");
+		$(By.id("form:dataTable:0:carOwnerInputText")).shouldBe(enabled).sendKeys("Car owner Nï¿½1");
+		$(By.id("form:dataTable:0:entryDateCalendar_input")).shouldBe(enabled).sendKeys("25.08.2021");
 		
 		$(By.id("form:addNewButton")).shouldBe(enabled).click();
-		$(By.id("form:dataTable:1:carOwnerInputText")).shouldBe(enabled).sendKeys("Car owner N°2");
-		$(By.id("form:dataTable:1:entryDateCalendar_input")).shouldBe(enabled).sendKeys("26092020");
+		$(By.id("form:dataTable:1:carOwnerInputText")).shouldBe(enabled).sendKeys("Car owner Nï¿½2");
+		$(By.id("form:dataTable:1:entryDateCalendar_input")).shouldBe(enabled).sendKeys("26.09.2020");
 		
 	}
 
