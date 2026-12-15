@@ -1,36 +1,53 @@
 ### ReadOnlyModeListener
 
-Dieser JSF-PhaseListener kann in jedem HTML-Dialog verwendet werden, um Teile oder das gesamte Formular schreibgeschützt anzuzeigen, ohne jede JSF-UI-Komponente einzeln konfigurieren zu müssen.
+Dieser JSF PhaseListener kann in jedem HTML-Dialog verwendet werden, um Teile
+oder das gesamte Formular nicht editierbar zu machen, ohne zusätzliche
+Steuerelemente zu den JSF-UI-Komponenten hinzuzufügen.
 
-Ein typischer Anwendungsfall ist ein Genehmigungsprozess: Im ersten Schritt füllt ein Benutzer ein Formular aus. Im nächsten Schritt wird dasselbe Formular mit den eingegebenen Daten schreibgeschützt angezeigt, damit diese geprüft werden können.
+Stellen Sie sich einen alltäglichen Anwendungsfall wie einen Genehmigungsprozess
+vor. Im ersten Schritt wird ein editierbares Formular angezeigt, in das alle
+erforderlichen Informationen eingegeben werden müssen. Im nächsten Schritt
+erscheint dasselbe Formular im schreibgeschützten Modus, sodass der Benutzer die
+eingegebenen Informationen überprüfen und dann entscheiden kann, ob er den
+Antrag genehmigt oder ablehnt.
 
-Der **ReadOnlyModeListener** durchläuft die untergeordneten Komponenten eines ausgewählten Containers und wendet den schreibgeschützten Zustand an:
-* Unterstützte Eingabe- und Link-Komponenten werden deaktiviert.
-* Unterstützte JSF-Command- und Outcome-Target-Buttons werden standardmäßig ausgeblendet.
-* PrimeFaces-Datentabellen werden nicht bearbeitbar gemacht.
-* PrimeFaces-Texteditoren werden schreibgeschützt.
-* Komponenten mit der Style-Klasse `doNotRenderInReadOnlyMode` werden ausgeblendet.
-* Komponenten mit der Style-Klasse `doNotDisable` lässt der Listener unverändert.
+The **ReadOnlyModeListener** walks the child components inside a selected
+container and applies read-only behavior:
+* supported input components and links are disabled
+* supported JSF command and outcome-target buttons are hidden by default
+* PrimeFaces data tables are made non-editable
+* PrimeFaces text editors are made read-only
+* components with the style class `doNotRenderInReadOnlyMode` are hidden
+* components with the style class `doNotDisable` are left unchanged by the
+  listener
 
 ## Demo
 
-Die Demo verwendet Beispieldaten zu Autos, um denselben HTML-Dialog zuerst bearbeitbar und danach schreibgeschützt anzuzeigen. Sie speichert keine Daten und trifft keine Genehmigungsentscheidung.
+The demo uses sample car data to show the same HTML Dialog in editable and
+read-only modes. It does not save data or make an approval decision.
 
-1. Gib auf dem ersten Bildschirm Beispieldaten ein. Wähle **Add new Car owner**, um eine Zeile hinzuzufügen, und trage anschließend einen Besitzer und ein Datum ein.
+1. On the first screen, enter sample data. Select **Add new Car owner** to add a
+   row, then enter an owner and date.
 
-   ![Bearbeitbarer HTML-Dialog](images/EditableHtmlDialog.png)
+   ![Editable HTML Dialog](images/EditableHtmlDialog.png)
 
-2. Wähle **Proceed**. Derselbe Dialog zeigt nun die eingegebenen Werte an, aber die Eingaben sind deaktiviert und die Schaltfläche zum Hinzufügen ist ausgeblendet. Wähle erneut **Proceed**, um die Demo zu beenden.
+2. Select **Proceed**. The same dialog appears with the values you entered, but
+   its inputs are disabled and the add-row button is hidden. Select **Proceed**
+   again to finish the demo.
 
-   ![Schreibgeschützter HTML-Dialog](images/Read-OnlyHtmlDialog.png)
+   ![Read-only HTML Dialog](images/Read-OnlyHtmlDialog.png)
 
-Die Schaltfläche **Proceed** bleibt verfügbar, weil sie die Style-Klasse `doNotDisable` verwendet.
+The **Proceed** button stays available because it has the `doNotDisable` style
+class.
 
-## Einrichtung
+## Setup
 
-1. Füge der Dialogdatenklasse ein Feld namens `readOnlyListener` mit dem Typ `com.axonivy.htmldialog.util.ReadOnlyModeListener` hinzu.
+1. Add a field named `readOnlyListener` of type
+   `com.axonivy.htmldialog.util.ReadOnlyModeListener` to your dialog data class.
 
-2. Initialisiere den Listener in der Startlogik des Dialogs. Übergib die ID des Formulars oder eines anderen Containers sowie einen Boolean-Wert, der angibt, ob diese Ansicht schreibgeschützt ist:
+2. Initialize it in the dialog start logic. Pass the ID of the form or other
+   container to control, and a Boolean that indicates whether this view is
+   read-only:
 
    ```ivy
    import com.axonivy.htmldialog.util.ReadOnlyModeListener;
@@ -38,12 +55,15 @@ Die Schaltfläche **Proceed** bleibt verfügbar, weil sie die Style-Klasse `doNo
    in.readOnlyListener = new ReadOnlyModeListener("form", in.isReadOnly);
    ```
 
-   In diesem Beispiel ist `in.isReadOnly` ein Boolean-Feld der Dialogdaten. Ersetze es durch das entsprechende Kennzeichen deines Workflows.
+   In this example, `in.isReadOnly` is a Boolean field in the dialog data. Use
+   your workflow's read-only flag in its place.
 
-3. Binde den Listener im XHTML des Dialogs ein:
+3. Bind the listener in the dialog XHTML:
 
    ```xhtml
    <f:phaseListener binding="#{data.readOnlyListener}" />
    ```
 
-Der parameterlose Konstruktor verwendet standardmäßig die Container-ID `form`; der Listener ist zunächst deaktiviert. Mit `setEnabled(true)` (oder der IvyScript-Property `enabled = true`) kannst du ihn aktivieren. Mit `setContainerId("myForm")` lässt sich eine andere Container-ID festlegen.
+The no-argument constructor uses the container ID `form` and leaves the listener
+disabled. You can enable it with `setEnabled(true)` (or the IvyScript property
+`enabled = true`) and change the container with `setContainerId("myForm")`.
